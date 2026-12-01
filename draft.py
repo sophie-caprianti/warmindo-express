@@ -1,7 +1,7 @@
 import os # untuk akses file dan folder
 from datetime import datetime
 
-# file data disimpan di folder yang sama dengan program ini
+# file disimpan di folder yang sama dengan program 
 FOLDER = os.path.dirname(os.path.abspath(__file__))
 
 DAFTAR_MAKANAN = {
@@ -19,13 +19,30 @@ URUTAN_STATUS = {"menunggu": "diproses", "diproses": "selesai"}
 password_penjual = "warmindo.pacil"  # contoh password penjual
 
 
-# ---------- Penyimpanan ke file txt ----------
+# --------- Penyimpanan ke file txt (berfungsi sebagai database) 
 # Satu file per hari: pesanan_yyyy-mm-dd.txt
 # Satu baris = satu pesanan, kolom dipisah tanda |
 # Format: nomor|nama|waktu|status|total|makanan:jumlah;makanan:jumlah
 def nama_file_hari_ini():
     return os.path.join(FOLDER, f"pesanan_{datetime.now():%Y-%m-%d}.txt")
 
+def file_penjualan_harian(nomor, nama, daftar_sementara, total):
+    sekarang = datetime.now()
+    nama_file = os.path.join(FOLDER, f"laporan_penjualan_{sekarang:%Y-%m-%d}.txt")
+    file_baru = not os.path.exists(nama_file)
+
+# --------- Pembuatan file laporan penjualan harian 
+    with open(nama_file, "a", encoding="utf-8") as f:
+        if file_baru:  # judul hanya ditulis sekali, saat file baru dibuat
+            f.write(f"LAPORAN PENJUALAN TANGGAL {sekarang:%Y-%m-%d}\n")
+            f.write("-" * 40 + "\n")
+        f.write(f"Antrean : {nomor}\n")
+        f.write(f"Nama    : {nama}\n")
+        f.write("Pesanan :\n")
+        for id_makanan, jumlah in daftar_sementara.items():
+            f.write(f"  - {DAFTAR_MAKANAN[id_makanan][0]} x{jumlah}\n")
+        f.write(f"Total   : {harga_dalam_rupiah(total)}\n")
+        f.write("-" * 40 + "\n")
 
 def baca_pesanan():
     daftar = []
