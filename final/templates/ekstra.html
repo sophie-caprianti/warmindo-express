@@ -1,10 +1,15 @@
 {% extends "base.html" %}
 {% block judul %}Pilih ekstra - Warmindo Express{% endblock %}
 {% block isi %}
-<h1>{{ indomie.nama }} x{{ jumlah }}</h1>
-<p>Pilih satu ekstra untuk {{ jumlah }} porsi. Kalau tidak mau ekstra, pilih Ekstra Polos.</p>
+<section class="halaman-judul">
+  <div>
+    <span class="alis">Sesuaikan pesanan</span>
+    <h1>Pilih ekstra untuk {{ indomie.nama }}</h1>
+    <p>{{ jumlah }} porsi · Pilih satu ekstra. Jika tidak ingin tambahan, pilih Polos.</p>
+  </div>
+</section>
 
-<form method="post" action="{{ url_for('tambah_keranjang') }}">
+<form class="panel-form" method="post" action="{{ url_for('tambah_keranjang') }}">
   <input type="hidden" name="indomie_id" value="{{ indomie.id }}">
   <input type="hidden" name="jumlah" value="{{ jumlah }}">
   <ul class="papan-menu">
