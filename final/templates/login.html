@@ -1,10 +1,17 @@
 {% extends "base.html" %}
 {% block judul %}Masuk penjual - Warmindo Express{% endblock %}
 {% block isi %}
-<h1>Masuk sebagai penjual</h1>
-<form class="form-cari" method="post">
+<section class="halaman-judul">
+  <div>
+    <span class="alis">Area penjual</span>
+    <h1>Masuk untuk mengelola pesanan</h1>
+    <p>Halaman pesanan hanya bisa diakses oleh penjual.</p>
+  </div>
+</section>
+<form class="form-cari panel-form" method="post">
   <label for="password">Password penjual</label>
-  <input id="password" name="password" type="password" required autofocus>
+  <input id="password" name="password" type="password" required autocomplete="current-password" autofocus>
   <button class="tombol">Masuk</button>
+  <a class="tautan-kembali" href="{{ url_for('index') }}">Kembali ke beranda</a>
 </form>
 {% endblock %}
