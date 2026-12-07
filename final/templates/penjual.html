@@ -2,14 +2,18 @@
 {% block judul %}Pesanan masuk - Warmindo Express{% endblock %}
 {% block isi %}
 <div class="baris-judul">
-  <h1>Pesanan masuk hari ini</h1>
-  <div class="aksi">
-    <form method="post" action="{{ url_for('keluar_penjual') }}"><button class="tombol sekunder kecil">Keluar</button></form>
+  <div>
+    <span class="alis">Area penjual</span>
+    <h1>Pesanan masuk hari ini</h1>
+    <p>Perbarui status agar pembeli tahu perkembangan antreannya.</p>
   </div>
 </div>
 
 {% if not pesanan_aktif %}
-  <p>Tidak ada pesanan yang sedang aktif.</p>
+  <section class="kosong">
+    <h2>Belum ada pesanan aktif</h2>
+    <p>Pesanan baru akan muncul di halaman ini.</p>
+  </section>
 {% else %}
 <div class="antrean">
   {% for x in pesanan_aktif %}
