@@ -2,14 +2,18 @@
 {% block judul %}Cek antrean - Warmindo Express{% endblock %}
 {% block isi %}
 {% if baru and pesanan %}
-  <h1>Pesanan masuk. Simpan nomor ini.</h1>
+  <section class="halaman-judul">
+    <div><span class="alis">Berhasil dipesan</span><h1>Simpan nomor antreanmu</h1><p>Gunakan nomor ini untuk melihat perkembangan pesanan.</p></div>
+  </section>
 {% else %}
-  <h1>Cek antrean</h1>
+  <section class="halaman-judul">
+    <div><span class="alis">Status pesanan</span><h1>Cek antrean</h1><p>Masukkan nomor antrean untuk melihat status pesananmu hari ini.</p></div>
+  </section>
 {% endif %}
 
-<form class="form-cari" method="get" action="{{ url_for('status') }}">
+<form class="form-cari panel-form" method="get" action="{{ url_for('status') }}">
   <label for="nomor">Nomor antrean</label>
-  <input id="nomor" name="nomor" inputmode="numeric" value="{{ nomor }}" required>
+  <input id="nomor" name="nomor" inputmode="numeric" pattern="[0-9]+" value="{{ nomor }}" required>
   <button class="tombol">Cek status</button>
 </form>
 
