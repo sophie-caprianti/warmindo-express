@@ -1,20 +1,15 @@
 {% extends "base.html" %}
 {% block isi %}
 <section class="sambutan">
-  <div>
-    <h1>Pesan dulu, bayar di warung saat nomormu dipanggil</h1>
-    <p>Pilih menu, dapat nomor antrean, lalu pantau statusnya dari sini.</p>
-    <p class="peran-label">Masuk sebagai</p>
-    <div class="peran">
-      <a class="peran-pilihan" href="{{ url_for('menu') }}">
-        <strong>Pembeli</strong>
-        <span>Pesan menu dan cek antrean</span>
-      </a>
-      <a class="peran-pilihan" href="{{ url_for('dasbor_penjual') }}">
-        <strong>Penjual</strong>
-        <span>Kelola pesanan masuk</span>
-      </a>
+  <div class="sambutan-konten">
+    <span class="alis">Kantin Pacil, lebih praktis</span>
+    <h1>Pesan dulu, nikmati saat nomormu dipanggil.</h1>
+    <p>Pilih menu favorit, tentukan ekstra, lalu pantau antreanmu. Tidak perlu login sebagai pembeli.</p>
+    <div class="aksi">
+      <a class="tombol" href="{{ url_for('menu') }}">Pesan sebagai pembeli</a>
+      <a class="tombol sekunder" href="{{ url_for('login_penjual') }}">Login sebagai penjual</a>
     </div>
+    <p class="sambutan-catatan">Pembayaran dilakukan langsung di kantin saat pesanan diambil.</p>
   </div>
   <svg class="mangkuk" viewBox="0 0 360 300" role="img" aria-label="Semangkuk indomie goreng dengan telur ceplok">
     <ellipse cx="180" cy="278" rx="124" ry="10" fill="#000" opacity=".18"/>
@@ -32,5 +27,18 @@
     <path d="M100 118c10-34 40-44 62-34-4 22-30 40-62 34z" fill="#8a3b34"/>
     <path d="M110 112c12-20 28-26 42-24" fill="none" stroke="#fef2b8" stroke-width="3" opacity=".6"/>
   </svg>
+</section>
+
+<section class="alur">
+  <div class="bagian-judul">
+    <span class="alis">Cara pesan</span>
+    <h2>Jajan jadi tiga langkah mudah</h2>
+    <p>Pilih pesanan dari ponsel, lalu ambil langsung di kantin.</p>
+  </div>
+  <ol class="alur-list">
+    <li><span>01</span><h3>Pilih menu</h3><p>Tentukan varian Indomie, ekstra, dan jumlah porsi.</p></li>
+    <li><span>02</span><h3>Buat pesanan</h3><p>Masukkan nama dan simpan nomor antreanmu.</p></li>
+    <li><span>03</span><h3>Pantau antrean</h3><p>Cek status pesanan, lalu bayar saat mengambilnya.</p></li>
+  </ol>
 </section>
 {% endblock %}
