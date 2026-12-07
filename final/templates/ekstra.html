@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block judul %}Pilih ekstra - Warmindo Express{% endblock %}
+{% block isi %}
+<h1>{{ indomie.nama }} x{{ jumlah }}</h1>
+<p>Pilih satu ekstra untuk {{ jumlah }} porsi. Kalau tidak mau ekstra, pilih Ekstra Polos.</p>
+
+<form method="post" action="{{ url_for('tambah_keranjang') }}">
+  <input type="hidden" name="indomie_id" value="{{ indomie.id }}">
+  <input type="hidden" name="jumlah" value="{{ jumlah }}">
+  <ul class="papan-menu">
+    {% for e in daftar_ekstra %}
+    <li>
+      <label class="pilihan">
+        <input type="radio" name="ekstra" value="{{ e.id }}" required>
+        <span class="nama">{{ e.nama }}</span>
+        <span class="titik" aria-hidden="true"></span>
+        <span class="harga">{% if e.harga == 0 %}Tidak menambah harga{% else %}+{{ e.harga|rupiah }}{% endif %}</span>
+      </label>
+    </li>
+    {% endfor %}
+  </ul>
+  <div class="aksi">
+    <button class="tombol">Tambah ke list pesanan</button>
+    <a class="tombol sekunder" href="{{ url_for('menu') }}">Ganti pilihan</a>
+  </div>
+</form>
+{% endblock %}

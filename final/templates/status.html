@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block judul %}Cek antrean - Warmindo Express{% endblock %}
+{% block isi %}
+{% if baru and pesanan %}
+  <h1>Pesanan masuk. Simpan nomor ini.</h1>
+{% else %}
+  <h1>Cek antrean</h1>
+{% endif %}
+
+<form class="form-cari" method="get" action="{{ url_for('status') }}">
+  <label for="nomor">Nomor antrean</label>
+  <input id="nomor" name="nomor" inputmode="numeric" value="{{ nomor }}" required>
+  <button class="tombol">Cek status</button>
+</form>
+
+{% if pesanan %}
+<section class="karcis">
+  <div class="nomor-besar">{{ pesanan.nomor_antrean }}</div>
+  <div class="isi-karcis">
+    <h2>{{ pesanan.nama_pemesan }}</h2>
+    <ol class="langkah">
+      {% for s in langkah %}
+        <li class="{% if s == pesanan.status %}sekarang{% endif %}">{{ s }}</li>
+      {% endfor %}
+    </ol>
+    <ul class="rincian">
+      {% for d in detail %}<li>{{ d.nama }} x{{ d.jumlah }}<span class="sub">{{ d.ekstra }}</span></li>{% endfor %}
+    </ul>
+    <p class="total">Total {{ pesanan.total|rupiah }}</p>
+    {% if pesanan.status == 'selesai' %}
+      <p class="catatan">Segera ambil pesanan dan lakukan pembayaran di warung.</p>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

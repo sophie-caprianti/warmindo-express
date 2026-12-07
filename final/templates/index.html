@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block isi %}
+<section class="sambutan">
+  <div>
+    <h1>Pesan dulu, bayar di warung saat nomormu dipanggil</h1>
+    <p>Pilih menu, dapat nomor antrean, lalu pantau statusnya dari sini.</p>
+    <p class="peran-label">Masuk sebagai</p>
+    <div class="peran">
+      <a class="peran-pilihan" href="{{ url_for('menu') }}">
+        <strong>Pembeli</strong>
+        <span>Pesan menu dan cek antrean</span>
+      </a>
+      <a class="peran-pilihan" href="{{ url_for('dasbor_penjual') }}">
+        <strong>Penjual</strong>
+        <span>Kelola pesanan masuk</span>
+      </a>
+    </div>
+  </div>
+  <svg class="mangkuk" viewBox="0 0 360 300" role="img" aria-label="Semangkuk indomie goreng dengan telur ceplok">
+    <ellipse cx="180" cy="278" rx="124" ry="10" fill="#000" opacity=".18"/>
+    <path d="M40 140h280c0 78-56 130-140 130S40 218 40 140z" fill="#4d1211"/>
+    <path d="M40 140h280c0 14-2 27-6 39H46c-4-12-6-25-6-39z" fill="#923330"/>
+    <ellipse cx="180" cy="140" rx="140" ry="30" fill="#d7a151"/>
+    <g fill="none" stroke="#fef2b8" stroke-width="6" stroke-linecap="round" opacity=".9">
+      <path d="M70 136c18-14 34 12 52 0s34-14 52 0 34 12 52 0 34-14 52 0"/>
+      <path d="M82 148c18-12 34 10 52 0s34-12 52 0 34 10 52 0 24-8 34-2"/>
+      <path d="M96 126c16-10 30 8 46 0s30-10 46 0 30 8 46 0"/>
+    </g>
+    <ellipse cx="210" cy="108" rx="64" ry="38" fill="#fff"/>
+    <ellipse cx="210" cy="104" rx="24" ry="20" fill="#e8a317"/>
+    <ellipse cx="203" cy="97" rx="7" ry="5" fill="#fef2b8" opacity=".7"/>
+    <path d="M100 118c10-34 40-44 62-34-4 22-30 40-62 34z" fill="#8a3b34"/>
+    <path d="M110 112c12-20 28-26 42-24" fill="none" stroke="#fef2b8" stroke-width="3" opacity=".6"/>
+  </svg>
+</section>
+{% endblock %}

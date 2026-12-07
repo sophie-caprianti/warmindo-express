@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block judul %}Pesanan masuk - Warmindo Express{% endblock %}
+{% block isi %}
+<div class="baris-judul">
+  <h1>Pesanan masuk hari ini</h1>
+  <div class="aksi">
+    <form method="post" action="{{ url_for('keluar_penjual') }}"><button class="tombol sekunder kecil">Keluar</button></form>
+  </div>
+</div>
+
+{% if not pesanan_aktif %}
+  <p>Tidak ada pesanan yang sedang aktif.</p>
+{% else %}
+<div class="antrean">
+  {% for x in pesanan_aktif %}
+  <article class="pesanan {{ x.p.status }}">
+    <header>
+      <strong class="no">{{ x.p.nomor_antrean }}</strong>
+      <span>{{ x.p.nama_pemesan }}</span>
+      <span class="label">{{ x.p.status }}</span>
+    </header>
+    <ul class="rincian">
+      {% for d in x.detail %}<li>{{ d.nama }} x{{ d.jumlah }}<span class="sub">{{ d.ekstra }}</span></li>{% endfor %}
+    </ul>
+    <p class="total">Total {{ x.p.total|rupiah }}</p>
+    <form method="post" action="{{ url_for('ubah_status', nomor=x.p.nomor_antrean) }}">
+      <button class="tombol kecil">
+        {% if x.p.status == 'menunggu' %}Mulai proses{% else %}Tandai selesai{% endif %}
+      </button>
+    </form>
+  </article>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

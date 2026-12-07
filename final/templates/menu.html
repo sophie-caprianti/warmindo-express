@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block judul %}Menu - Warmindo Express{% endblock %}
+{% block isi %}
+<h1>Pilih indomie</h1>
+<ul class="papan-menu kartu-menu">
+  {% for m in makanan %}
+  <li>
+    <form method="get" action="{{ url_for('pilih_ekstra', indomie_id=m.id) }}">
+      <div class="foto">
+        {% if m.nama|foto %}<img src="{{ m.nama|foto }}" alt="Bungkus {{ m.nama }}" loading="lazy">{% endif %}
+      </div>
+      <span class="nama">{{ m.nama }}</span>
+      <span class="harga">{{ m.harga|rupiah }}</span>
+      <input type="checkbox" class="buka" id="tambah-{{ m.id }}">
+      <label class="tambah" for="tambah-{{ m.id }}" aria-label="Tambah {{ m.nama }}"></label>
+      <div class="panel-jumlah">
+        <input type="number" name="jumlah" value="1" min="1" max="99" aria-label="Jumlah {{ m.nama }}">
+        <button class="tombol kecil">Pilih</button>
+      </div>
+    </form>
+  </li>
+  {% endfor %}
+</ul>
+<p><a class="tombol sekunder" href="{{ url_for('keranjang') }}">Lihat list pesanan</a></p>
+{% endblock %}

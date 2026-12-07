@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block judul %}Warmindo Express{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="atas">
+    <a class="merek" href="{{ url_for('index') }}">Warmindo Express</a>
+    {% if request.endpoint != 'index' %}
+    <nav>
+      {% if peran == 'penjual' %}
+        <a href="{{ url_for('dasbor_penjual') }}" class="{% if request.endpoint in ('dasbor_penjual','login_penjual') %}aktif{% endif %}">Pesanan masuk</a>
+        <a href="{{ url_for('index') }}">Ganti peran</a>
+      {% elif peran == 'pembeli' %}
+        <a href="{{ url_for('menu') }}" class="{% if request.endpoint in ('menu','pilih_ekstra') %}aktif{% endif %}">Menu</a>
+        <a href="{{ url_for('keranjang') }}" class="{% if request.endpoint == 'keranjang' %}aktif{% endif %}">List pesanan{% if jumlah_item %} ({{ jumlah_item }}){% endif %}</a>
+        <a href="{{ url_for('status') }}" class="{% if request.endpoint == 'status' %}aktif{% endif %}">Cek antrean</a>
+        <a href="{{ url_for('index') }}">Ganti peran</a>
+      {% endif %}
+    </nav>
+    {% endif %}
+  </header>
+
+  <main>
+    {% for kategori, pesan in get_flashed_messages(with_categories=true) %}
+      <p class="notif {{ kategori }}" role="status">{{ pesan }}</p>
+    {% endfor %}
+    {% block isi %}{% endblock %}
+  </main>
+</body>
+</html>
