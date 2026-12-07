@@ -12,19 +12,20 @@
 <body>
   <header class="atas">
     <a class="merek" href="{{ url_for('index') }}">Warmindo Express</a>
-    {% if request.endpoint != 'index' %}
-    <nav>
-      {% if peran == 'penjual' %}
-        <a href="{{ url_for('dasbor_penjual') }}" class="{% if request.endpoint in ('dasbor_penjual','login_penjual') %}aktif{% endif %}">Pesanan masuk</a>
-        <a href="{{ url_for('index') }}">Ganti peran</a>
-      {% elif peran == 'pembeli' %}
+    <nav aria-label="Navigasi utama">
+      <a href="{{ url_for('index') }}" class="{% if request.endpoint == 'index' %}aktif{% endif %}">Beranda</a>
+      {% if penjual_masuk %}
+        <a href="{{ url_for('dasbor_penjual') }}" class="{% if request.endpoint == 'dasbor_penjual' %}aktif{% endif %}">Pesanan masuk</a>
+        <form class="nav-form" method="post" action="{{ url_for('keluar_penjual') }}">
+          <button class="nav-keluar">Keluar</button>
+        </form>
+      {% else %}
         <a href="{{ url_for('menu') }}" class="{% if request.endpoint in ('menu','pilih_ekstra') %}aktif{% endif %}">Menu</a>
         <a href="{{ url_for('keranjang') }}" class="{% if request.endpoint == 'keranjang' %}aktif{% endif %}">List pesanan{% if jumlah_item %} ({{ jumlah_item }}){% endif %}</a>
         <a href="{{ url_for('status') }}" class="{% if request.endpoint == 'status' %}aktif{% endif %}">Cek antrean</a>
-        <a href="{{ url_for('index') }}">Ganti peran</a>
+        <a class="nav-penjual {% if request.endpoint == 'login_penjual' %}aktif{% endif %}" href="{{ url_for('login_penjual') }}">Login penjual</a>
       {% endif %}
     </nav>
-    {% endif %}
   </header>
 
   <main>
@@ -33,5 +34,9 @@
     {% endfor %}
     {% block isi %}{% endblock %}
   </main>
+  <footer class="bawah">
+    <a class="merek" href="{{ url_for('index') }}">Warmindo Express</a>
+    <p>Pesan lebih dulu, nikmati jajanan kantin dengan santai.</p>
+  </footer>
 </body>
 </html>
