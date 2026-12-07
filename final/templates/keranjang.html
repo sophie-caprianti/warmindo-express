@@ -1,38 +1,52 @@
 {% extends "base.html" %}
 {% block judul %}List pesanan - Warmindo Express{% endblock %}
 {% block isi %}
-<h1>List pesanan</h1>
+<section class="halaman-judul">
+  <div>
+    <span class="alis">Sebelum dikirim</span>
+    <h1>List pesanan</h1>
+    <p>Periksa menu dan jumlahnya sebelum membuat pesanan.</p>
+  </div>
+</section>
 {% if not item %}
-  <p>Belum ada makanan yang dipilih.</p>
-  <p><a class="tombol" href="{{ url_for('menu') }}">Pilih menu</a></p>
+  <section class="kosong">
+    <h2>List pesananmu masih kosong</h2>
+    <p>Pilih menu dan ekstra untuk mulai memesan.</p>
+    <a class="tombol" href="{{ url_for('menu') }}">Lihat menu</a>
+  </section>
 {% else %}
-  <table class="tabel">
-    <thead><tr><th>Menu</th><th class="angka">Jumlah</th><th class="angka">Subtotal</th><th></th></tr></thead>
-    <tbody>
-    {% for i in item %}
-      <tr>
-        <td>
-          {{ i.nama }}
-          <span class="sub">{{ i.ekstra }}</span>
-        </td>
-        <td class="angka">{{ i.jumlah }}</td>
-        <td class="angka">{{ i.subtotal|rupiah }}</td>
-        <td class="angka">
-          <form method="post" action="{{ url_for('hapus_dari_keranjang', urutan=i.id) }}">
-            <button class="tautan">Hapus</button>
-          </form>
-        </td>
-      </tr>
-    {% endfor %}
-    </tbody>
-    <tfoot><tr><th colspan="2">Total</th><th class="angka">{{ total|rupiah }}</th><th></th></tr></tfoot>
-  </table>
-
-  <form class="form-pesan" method="post" action="{{ url_for('pesan') }}">
-    <label for="nama">Nama pemesan</label>
-    <input id="nama" name="nama" maxlength="40" required autocomplete="name">
-    <button class="tombol">Konfirmasi pesanan</button>
-  </form>
-  <p class="catatan">Bayar langsung di warung saat mengambil pesanan.</p>
+  <section class="panel-ringkasan">
+    <div class="tabel-scroll">
+      <table class="tabel">
+        <thead><tr><th>Menu</th><th class="angka">Jumlah</th><th class="angka">Subtotal</th><th><span class="sr-only">Aksi</span></th></tr></thead>
+        <tbody>
+        {% for i in item %}
+          <tr>
+            <td>
+              {{ i.nama }}
+              <span class="sub">{{ i.ekstra }}</span>
+            </td>
+            <td class="angka">{{ i.jumlah }}</td>
+            <td class="angka">{{ i.subtotal|rupiah }}</td>
+            <td class="angka">
+              <form method="post" action="{{ url_for('hapus_dari_keranjang', urutan=i.id) }}">
+                <button class="tautan">Hapus</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+        <tfoot><tr><th colspan="2">Total</th><th class="angka">{{ total|rupiah }}</th><th></th></tr></tfoot>
+      </table>
+    </div>
+    <form class="form-pesan" method="post" action="{{ url_for('pesan') }}">
+      <h2>Konfirmasi pesanan</h2>
+      <p>Masukkan nama agar penjual bisa memanggil pesananmu.</p>
+      <label for="nama">Nama pemesan</label>
+      <input id="nama" name="nama" maxlength="40" required autocomplete="name">
+      <button class="tombol">Buat pesanan</button>
+      <p class="catatan">Bayar langsung di kantin saat mengambil pesanan.</p>
+    </form>
+  </section>
 {% endif %}
 {% endblock %}
