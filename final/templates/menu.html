@@ -3,27 +3,57 @@
 {% block isi %}
 <section class="halaman-judul">
   <div>
-    <span class="alis">Menu kantin</span>
     <h1>Pilih Indomie favoritmu</h1>
-    <p>Tentukan jumlah porsi, lalu pilih ekstra yang kamu suka.</p>
+    <p>Pilih varian Indomie, lalu tentukan ekstra yang kamu suka.</p>
   </div>
   <a class="tombol sekunder" href="{{ url_for('keranjang') }}">List pesanan{% if jumlah_item %} ({{ jumlah_item }}){% endif %}</a>
 </section>
-<ul class="papan-menu kartu-menu">
+<div class="tab-kategori" role="tablist" aria-label="Filter kategori menu">
+  <button type="button" class="tab-btn aktif" data-filter="semua" role="tab" aria-selected="true">Semua</button>
+  <button type="button" class="tab-btn" data-filter="goreng" role="tab" aria-selected="false">Goreng</button>
+  <button type="button" class="tab-btn" data-filter="kuah" role="tab" aria-selected="false">Kuah</button>
+  <button type="button" class="tab-btn" data-filter="jumbo" role="tab" aria-selected="false">Jumbo</button>
+</div>
+<ul class="papan-menu kartu-menu" id="daftar-menu">
   {% for m in makanan %}
-  <li>
+  <li data-kategori="{{ m.kategori }}" class="{% if m.stok <= 0 %}habis{% endif %}">
     <form method="get" action="{{ url_for('pilih_ekstra', indomie_id=m.id) }}">
+      {% set gambar = m.nama|foto %}
+      {% if gambar %}<img class="foto-menu" src="{{ gambar }}" alt="Bungkus {{ m.nama }}" loading="lazy">
+      {% else %}<div class="foto-menu kosong-foto" aria-hidden="true"></div>{% endif %}
       <span class="nama">{{ m.nama }}</span>
       <span class="harga">{{ m.harga|rupiah }}</span>
-      <input type="checkbox" class="buka" id="tambah-{{ m.id }}">
-      <label class="tambah" for="tambah-{{ m.id }}" aria-label="Tambah {{ m.nama }}"></label>
-      <div class="panel-jumlah">
-        <input type="number" name="jumlah" value="1" min="1" max="99" aria-label="Jumlah {{ m.nama }}">
-        <button class="tombol kecil">Pilih</button>
-      </div>
+      <span class="stok-info {% if m.stok <= 0 %}stok-habis{% endif %}">
+        {% if m.stok <= 0 %}Stok habis{% else %}Stok: {{ m.stok }}{% endif %}
+      </span>
+      <input type="hidden" name="jumlah" value="1">
+      <button class="tombol kecil pilih" {% if m.stok <= 0 %}disabled{% endif %}>
+        {% if m.stok <= 0 %}Habis{% else %}Pilih{% endif %}
+      </button>
     </form>
   </li>
   {% endfor %}
 </ul>
 <p class="catatan">Harga belum termasuk ekstra. Pesanan dibayar langsung di kantin.</p>
+<script>
+(function () {
+  var tabs = document.querySelectorAll(".tab-btn");
+  var items = document.querySelectorAll("#daftar-menu > li");
+  tabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      var filter = tab.getAttribute("data-filter");
+      tabs.forEach(function (t) {
+        t.classList.remove("aktif");
+        t.setAttribute("aria-selected", "false");
+      });
+      tab.classList.add("aktif");
+      tab.setAttribute("aria-selected", "true");
+      items.forEach(function (item) {
+        var kat = item.getAttribute("data-kategori");
+        item.style.display = (filter === "semua" || kat === filter) ? "" : "none";
+      });
+    });
+  });
+})();
+</script>
 {% endblock %}
