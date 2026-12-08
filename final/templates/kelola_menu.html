@@ -1,0 +1,227 @@
+{% extends "base.html" %}
+{% block judul %}Kelola menu - Warmindo Express{% endblock %}
+{% block isi %}
+<div class="baris-judul">
+  <div>
+    <h1>Kelola menu &amp; stok</h1>
+    <p>Ubah harga, perbarui stok, atau tambah menu baru. Perubahan langsung terlihat oleh pembeli.</p>
+  </div>
+  <a class="tombol sekunder" href="{{ url_for('dasbor_penjual') }}">Kembali ke pesanan</a>
+</div>
+
+<section class="panel-ringkasan tambah-menu-box">
+  <h2>Tambah menu baru</h2>
+  <form class="form-tambah-menu" method="post" action="{{ url_for('tambah_menu') }}">
+    <div>
+      <label for="nama-baru">Nama menu</label>
+      <input id="nama-baru" name="nama" maxlength="60" placeholder="Misal: Indomie Goreng Pedas" required>
+    </div>
+    <div>
+      <label for="jenis-baru">Jenis</label>
+      <select id="jenis-baru" name="jenis">
+        <option value="indomie">Indomie</option>
+        <option value="ekstra">Ekstra</option>
+      </select>
+    </div>
+    <div id="grup-kategori-baru">
+      <label for="kategori-baru">Kategori</label>
+      <select id="kategori-baru" name="kategori">
+        <option value="goreng">Goreng</option>
+        <option value="kuah">Kuah</option>
+        <option value="jumbo">Jumbo</option>
+      </select>
+    </div>
+    <div>
+      <label for="harga-baru">Harga (Rp)</label>
+      <input id="harga-baru" name="harga" type="number" min="0" step="500" placeholder="8000" required>
+    </div>
+    <div>
+      <label for="stok-baru">Stok</label>
+      <input id="stok-baru" name="stok" type="number" min="0" value="20" required>
+    </div>
+    <button class="tombol">Tambah</button>
+  </form>
+</section>
+
+<section class="laporan-bagian">
+  <h2>Daftar Indomie</h2>
+  <div class="tabel-scroll">
+    <table class="tabel tabel-kelola">
+      <thead>
+        <tr>
+          <th>Nama</th>
+          <th>Kategori</th>
+          <th>Harga (Rp)</th>
+          <th>Stok</th>
+          <th class="angka">Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for m in daftar_indomie %}
+        <tr data-menu-id="{{ m.id }}">
+          <td>
+            <input name="nama" value="{{ m.nama }}" maxlength="60" required class="input-auto" aria-label="Nama {{ m.nama }}">
+          </td>
+          <td>
+            <select name="kategori" class="input-auto" aria-label="Kategori {{ m.nama }}">
+              <option value="goreng" {% if m.kategori == 'goreng' %}selected{% endif %}>Goreng</option>
+              <option value="kuah" {% if m.kategori == 'kuah' %}selected{% endif %}>Kuah</option>
+              <option value="jumbo" {% if m.kategori == 'jumbo' %}selected{% endif %}>Jumbo</option>
+            </select>
+          </td>
+          <td>
+            <input name="harga" type="number" min="0" step="500" value="{{ m.harga }}" required class="input-angka input-auto" aria-label="Harga {{ m.nama }}">
+          </td>
+          <td>
+            <div class="kontrol-stok">
+              <button type="button" class="tombol-jumlah btn-stok-kurang" data-id="{{ m.id }}" aria-label="Kurangi stok {{ m.nama }}">-</button>
+              <input name="stok" type="number" min="0" value="{{ m.stok }}" required class="input-angka input-stok" data-id="{{ m.id }}" aria-label="Stok {{ m.nama }}">
+              <button type="button" class="tombol-jumlah btn-stok-tambah" data-id="{{ m.id }}" aria-label="Tambah stok {{ m.nama }}">+</button>
+            </div>
+          </td>
+          <td class="angka">
+            <div class="aksi-kelola">
+              <form method="post" action="{{ url_for('hapus_menu', menu_id=m.id) }}" onsubmit="return confirm('Hapus menu {{ m.nama }}?');">
+                <button class="tautan">Hapus</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="laporan-bagian">
+  <h2>Daftar Ekstra</h2>
+  <div class="tabel-scroll">
+    <table class="tabel tabel-kelola">
+      <thead>
+        <tr>
+          <th>Nama</th>
+          <th>Harga (Rp)</th>
+          <th>Stok</th>
+          <th class="angka">Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for e in daftar_ekstra %}
+        {% set is_polos = (e.harga == 0 and e.nama|lower == 'polos') %}
+        <tr data-menu-id="{{ e.id }}">
+          <td>
+            <input name="nama" value="{{ e.nama }}" maxlength="60" required class="input-auto" aria-label="Nama {{ e.nama }}">
+          </td>
+          <td>
+            <input name="harga" type="number" min="0" step="500" value="{{ e.harga }}" required class="input-angka input-auto" aria-label="Harga {{ e.nama }}">
+          </td>
+          <td>
+            <div class="kontrol-stok">
+              <button type="button" class="tombol-jumlah btn-stok-kurang" data-id="{{ e.id }}" aria-label="Kurangi stok {{ e.nama }}">-</button>
+              <input name="stok" type="number" min="0" value="{{ e.stok }}" required class="input-angka input-stok" data-id="{{ e.id }}" aria-label="Stok {{ e.nama }}">
+              <button type="button" class="tombol-jumlah btn-stok-tambah" data-id="{{ e.id }}" aria-label="Tambah stok {{ e.nama }}">+</button>
+            </div>
+          </td>
+          <td class="angka">
+            <div class="aksi-kelola">
+              {% if not is_polos %}
+              <form method="post" action="{{ url_for('hapus_menu', menu_id=e.id) }}" onsubmit="return confirm('Hapus ekstra {{ e.nama }}?');">
+                <button class="tautan">Hapus</button>
+              </form>
+              {% endif %}
+            </div>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<script>
+(function () {
+  var jenis = document.getElementById("jenis-baru");
+  var grupKat = document.getElementById("grup-kategori-baru");
+  function toggleKategori() {
+    grupKat.style.display = jenis.value === "indomie" ? "" : "none";
+  }
+  jenis.addEventListener("change", toggleKategori);
+  toggleKategori();
+
+  function sinkronStok(id, input) {
+    var nilai = parseInt(input.value, 10);
+    if (isNaN(nilai) || nilai < 0) nilai = 0;
+    input.value = nilai;
+    var body = new URLSearchParams();
+    body.append("stok", String(nilai));
+    fetch("/penjual/menu/stok/" + id, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: body.toString()
+    })
+    .then(function (res) { return res.json(); })
+    .then(function (data) {
+      if (window.tampilkanNotif) {
+        window.tampilkanNotif(data.pesan, data.ok ? "ok" : "galat");
+      }
+    })
+    .catch(function () {
+      if (window.tampilkanNotif) {
+        window.tampilkanNotif("Gagal menyinkronkan stok.", "galat");
+      }
+    });
+  }
+
+  function sinkronBaris(tr) {
+    var id = tr.getAttribute("data-menu-id");
+    var body = new URLSearchParams();
+    tr.querySelectorAll("input[name], select[name]").forEach(function (el) {
+      body.append(el.name, el.value);
+    });
+    fetch("/penjual/menu/ubah/" + id, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded",
+        "X-Requested-With": "fetch"
+      },
+      body: body.toString()
+    })
+    .then(function (res) { return res.json(); })
+    .then(function (data) {
+      if (window.tampilkanNotif) {
+        window.tampilkanNotif(data.pesan, data.ok ? "ok" : "galat");
+      }
+    })
+    .catch(function () {
+      if (window.tampilkanNotif) {
+        window.tampilkanNotif("Gagal memperbarui menu.", "galat");
+      }
+    });
+  }
+
+  document.querySelectorAll(".input-auto").forEach(function (el) {
+    el.addEventListener("change", function () {
+      sinkronBaris(el.closest("tr"));
+    });
+  });
+
+  document.querySelectorAll(".input-stok").forEach(function (input) {
+    input.addEventListener("change", function () {
+      sinkronStok(input.getAttribute("data-id"), input);
+    });
+  });
+
+  document.querySelectorAll(".btn-stok-kurang, .btn-stok-tambah").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var id = btn.getAttribute("data-id");
+      var input = document.querySelector('.input-stok[data-id="' + id + '"]');
+      if (!input) return;
+      var nilai = parseInt(input.value, 10) || 0;
+      nilai = btn.classList.contains("btn-stok-tambah") ? nilai + 1 : Math.max(0, nilai - 1);
+      input.value = nilai;
+      sinkronStok(id, input);
+    });
+  });
+})();
+</script>
+{% endblock %}

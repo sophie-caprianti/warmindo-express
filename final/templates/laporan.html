@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block judul %}Laporan penjualan - Warmindo Express{% endblock %}
+{% block isi %}
+<div class="baris-judul">
+  <div>
+    <h1>Laporan penjualan</h1>
+    <p>{% if tanggal == hari_ini %}Rekap pesanan hari ini ({{ tanggal }}).{% else %}Rekap pesanan tanggal {{ tanggal }}.{% endif %}</p>
+  </div>
+  <form class="form-tanggal" method="get" action="{{ url_for('laporan_penjual') }}">
+    <div>
+      <label for="tanggal">Tanggal</label>
+      <input id="tanggal" name="tanggal" type="date" value="{{ tanggal }}" max="{{ hari_ini }}" required onchange="this.form.submit()">
+    </div>
+  </form>
+</div>
+
+<section class="ringkas-laporan" aria-label="Ringkasan">
+  <div><span>Jumlah pesanan</span><strong>{{ daftar|length }}</strong></div>
+  <div><span>Porsi terjual</span><strong>{{ total_porsi }}</strong></div>
+  <div><span>Total penjualan</span><strong>{{ omzet|rupiah }}</strong></div>
+</section>
+
+{% if not daftar %}
+  <section class="kosong">
+    <h2>Belum ada penjualan</h2>
+    <p>Tidak ada pesanan pada tanggal ini.</p>
+    <a class="tombol sekunder" href="{{ url_for('dasbor_penjual') }}">Kembali ke pesanan masuk</a>
+  </section>
+{% else %}
+  <div class="dua-kolom">
+    <section class="laporan-bagian">
+      <table class="tabel">
+        <thead><tr><th>Menu</th><th class="angka">Porsi</th></tr></thead>
+        <tbody>{% for r in per_menu %}<tr><td>{{ r.nama }}</td><td class="angka">{{ r.porsi }}</td></tr>{% endfor %}</tbody>
+      </table>
+    </section>
+    <section class="laporan-bagian">
+      <table class="tabel">
+        <thead><tr><th>Ekstra</th><th class="angka">Porsi</th></tr></thead>
+        <tbody>{% for r in per_ekstra %}<tr><td>{{ r.nama }}</td><td class="angka">{{ r.porsi }}</td></tr>{% endfor %}</tbody>
+      </table>
+    </section>
+  </div>
+
+  <section class="laporan-bagian">
+    <h2>Semua pesanan</h2>
+    <div class="tabel-scroll">
+      <table class="tabel">
+        <thead><tr><th>Antrean</th><th>Jam</th><th>Nama</th><th>Pesanan</th><th>Status</th><th class="angka">Total</th></tr></thead>
+        <tbody>
+        {% for x in daftar %}
+          <tr>
+            <td>{{ x.p.nomor_antrean }}</td>
+            <td>{{ x.jam }}</td>
+            <td>{{ x.p.nama_pemesan }}</td>
+            <td>{% for d in x.detail %}<div>{{ d.nama }} x{{ d.jumlah }}<span class="sub">{{ d.ekstra }}</span>{% if d.catatan %}<span class="sub catatan-item">Catatan: {{ d.catatan }}</span>{% endif %}</div>{% endfor %}</td>
+            <td>{{ x.p.status }}</td>
+            <td class="angka">{{ x.p.total|rupiah }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+        <tfoot><tr><th colspan="5">Total penjualan</th><th class="angka">{{ omzet|rupiah }}</th></tr></tfoot>
+      </table>
+    </div>
+  </section>
+{% endif %}
+{% endblock %}
