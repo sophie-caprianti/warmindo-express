@@ -25,8 +25,21 @@
             <td>
               {{ i.nama }}
               <span class="sub">{{ i.ekstra }}</span>
+              {% if i.catatan %}<span class="sub catatan-item">Catatan: {{ i.catatan }}</span>{% endif %}
             </td>
-            <td class="angka">{{ i.jumlah }}</td>
+            <td class="angka">
+              <div class="kontrol-jumlah">
+                <form method="post" action="{{ url_for('ubah_jumlah_keranjang', urutan=i.id) }}">
+                  <input type="hidden" name="aksi" value="kurang">
+                  <button class="tombol-jumlah" aria-label="Kurangi jumlah {{ i.nama }}">-</button>
+                </form>
+                <span>{{ i.jumlah }}</span>
+                <form method="post" action="{{ url_for('ubah_jumlah_keranjang', urutan=i.id) }}">
+                  <input type="hidden" name="aksi" value="tambah">
+                  <button class="tombol-jumlah" aria-label="Tambah jumlah {{ i.nama }}">+</button>
+                </form>
+              </div>
+            </td>
             <td class="angka">{{ i.subtotal|rupiah }}</td>
             <td class="angka">
               <form method="post" action="{{ url_for('hapus_dari_keranjang', urutan=i.id) }}">
