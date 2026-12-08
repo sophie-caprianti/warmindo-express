@@ -12,31 +12,82 @@
 <body>
   <header class="atas">
     <a class="merek" href="{{ url_for('index') }}">Warmindo Express</a>
+    {% if request.endpoint != 'index' and (penjual_masuk or peran == 'pembeli') %}
     <nav aria-label="Navigasi utama">
-      <a href="{{ url_for('index') }}" class="{% if request.endpoint == 'index' %}aktif{% endif %}">Beranda</a>
       {% if penjual_masuk %}
         <a href="{{ url_for('dasbor_penjual') }}" class="{% if request.endpoint == 'dasbor_penjual' %}aktif{% endif %}">Pesanan masuk</a>
+        <a href="{{ url_for('kelola_menu') }}" class="{% if request.endpoint == 'kelola_menu' %}aktif{% endif %}">Kelola menu</a>
+        <a href="{{ url_for('laporan_penjual') }}" class="{% if request.endpoint == 'laporan_penjual' %}aktif{% endif %}">Laporan harian</a>
         <form class="nav-form" method="post" action="{{ url_for('keluar_penjual') }}">
           <button class="nav-keluar">Keluar</button>
         </form>
       {% else %}
         <a href="{{ url_for('menu') }}" class="{% if request.endpoint in ('menu','pilih_ekstra') %}aktif{% endif %}">Menu</a>
         <a href="{{ url_for('keranjang') }}" class="{% if request.endpoint == 'keranjang' %}aktif{% endif %}">List pesanan{% if jumlah_item %} ({{ jumlah_item }}){% endif %}</a>
-        <a href="{{ url_for('status') }}" class="{% if request.endpoint == 'status' %}aktif{% endif %}">Cek antrean</a>
-        <a class="nav-penjual {% if request.endpoint == 'login_penjual' %}aktif{% endif %}" href="{{ url_for('login_penjual') }}">Login penjual</a>
+        <a href="{{ url_for('status') }}" class="{% if request.endpoint == 'status' %}aktif{% endif %}">Antrean</a>
+        <form class="nav-form" method="post" action="{{ url_for('keluar_pembeli') }}">
+          <button class="nav-keluar">Keluar</button>
+        </form>
       {% endif %}
     </nav>
+    {% endif %}
   </header>
 
-  <main>
+  <div id="toast-container" class="toast-container" aria-live="polite">
     {% for kategori, pesan in get_flashed_messages(with_categories=true) %}
-      <p class="notif {{ kategori }}" role="status">{{ pesan }}</p>
+      <div class="toast {{ kategori }}" role="status">
+        <span class="toast-pesan">{{ pesan }}</span>
+        <button type="button" class="toast-tutup" aria-label="Tutup notifikasi">&times;</button>
+      </div>
     {% endfor %}
+  </div>
+
+  <main>
     {% block isi %}{% endblock %}
   </main>
   <footer class="bawah">
     <a class="merek" href="{{ url_for('index') }}">Warmindo Express</a>
-    <p>Pesan lebih dulu, nikmati jajanan kantin dengan santai.</p>
+    <p>Pesan lebih dulu, nikmati makananmu kemudian.</p>
   </footer>
+  <script>
+  (function () {
+    var wadah = document.getElementById("toast-container");
+    function tutupToast(el) {
+      if (!el || el.classList.contains("sembunyi")) return;
+      el.classList.add("sembunyi");
+      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 250);
+    }
+    function pasangTimer(el) {
+      var timer = setTimeout(function () { tutupToast(el); }, 5000);
+      el.addEventListener("mouseenter", function () { clearTimeout(timer); });
+      el.addEventListener("mouseleave", function () {
+        timer = setTimeout(function () { tutupToast(el); }, 3000);
+      });
+    }
+    wadah.querySelectorAll(".toast").forEach(pasangTimer);
+    wadah.addEventListener("click", function (e) {
+      if (e.target.classList.contains("toast-tutup")) {
+        tutupToast(e.target.closest(".toast"));
+      }
+    });
+    window.tampilkanNotif = function (pesan, kategori) {
+      var el = document.createElement("div");
+      el.className = "toast " + (kategori || "ok");
+      el.setAttribute("role", "status");
+      var span = document.createElement("span");
+      span.className = "toast-pesan";
+      span.textContent = pesan;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "toast-tutup";
+      btn.setAttribute("aria-label", "Tutup notifikasi");
+      btn.innerHTML = "&times;";
+      el.appendChild(span);
+      el.appendChild(btn);
+      wadah.appendChild(el);
+      pasangTimer(el);
+    };
+  })();
+  </script>
 </body>
 </html>
