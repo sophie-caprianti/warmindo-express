@@ -5,7 +5,7 @@
   <div>
     <span class="alis">Sesuaikan pesanan</span>
     <h1>Pilih ekstra untuk {{ indomie.nama }}</h1>
-    <p>{{ jumlah }} porsi · Pilih satu ekstra. Jika tidak ingin tambahan, pilih Polos.</p>
+    <p>{{ jumlah }} porsi · Pilih satu atau lebih ekstra, atau biarkan Polos jika tanpa tambahan.</p>
   </div>
 </section>
 
@@ -14,19 +14,58 @@
   <input type="hidden" name="jumlah" value="{{ jumlah }}">
   <ul class="papan-menu">
     {% for e in daftar_ekstra %}
+    {% set is_polos = (e.harga == 0 and e.nama|lower == 'polos') %}
+    {% set habis = (not is_polos and e.stok <= 0) %}
     <li>
-      <label class="pilihan">
-        <input type="radio" name="ekstra" value="{{ e.id }}" required>
+      <label class="pilihan {% if habis %}habis{% endif %}">
+        <input type="checkbox" name="ekstra" value="{{ e.id }}"
+               class="{% if is_polos %}ekstra-polos{% else %}ekstra-topping{% endif %}"
+               {% if is_polos %}checked{% endif %}
+               {% if habis %}disabled{% endif %}>
         <span class="nama">{{ e.nama }}</span>
+        {% if not is_polos %}
+          <span class="stok-ekstra {% if habis %}stok-habis{% endif %}">
+            ({% if habis %}Habis{% else %}Stok: {{ e.stok }}{% endif %})
+          </span>
+        {% endif %}
         <span class="titik" aria-hidden="true"></span>
         <span class="harga">{% if e.harga == 0 %}Tidak menambah harga{% else %}+{{ e.harga|rupiah }}{% endif %}</span>
       </label>
     </li>
     {% endfor %}
   </ul>
+  <div class="kolom-catatan">
+    <label for="catatan">Catatan khusus (opsional)</label>
+    <input type="text" id="catatan" name="catatan" maxlength="100" placeholder="Ada catatan tambahan?">
+  </div>
   <div class="aksi">
     <button class="tombol">Tambah ke list pesanan</button>
     <a class="tombol sekunder" href="{{ url_for('menu') }}">Ganti pilihan</a>
   </div>
 </form>
+<script>
+(function () {
+  var polos = document.querySelector(".ekstra-polos");
+  var toppings = document.querySelectorAll(".ekstra-topping");
+  if (!polos) return;
+  toppings.forEach(function (cb) {
+    cb.addEventListener("change", function () {
+      if (cb.checked) {
+        polos.checked = false;
+      } else {
+        var adaTopping = Array.prototype.some.call(toppings, function (t) { return t.checked; });
+        if (!adaTopping) polos.checked = true;
+      }
+    });
+  });
+  polos.addEventListener("change", function () {
+    if (polos.checked) {
+      toppings.forEach(function (t) { t.checked = false; });
+    } else {
+      var adaTopping = Array.prototype.some.call(toppings, function (t) { return t.checked; });
+      if (!adaTopping) polos.checked = true;
+    }
+  });
+})();
+</script>
 {% endblock %}
