@@ -1,40 +1,60 @@
 {% extends "base.html" %}
-{% block judul %}Cek antrean - Warmindo Express{% endblock %}
+{% block judul %}Antrean - Warmindo Express{% endblock %}
 {% block isi %}
-{% if baru and pesanan %}
-  <section class="halaman-judul">
-    <div><span class="alis">Berhasil dipesan</span><h1>Simpan nomor antreanmu</h1><p>Gunakan nomor ini untuk melihat perkembangan pesanan.</p></div>
-  </section>
-{% else %}
-  <section class="halaman-judul">
-    <div><span class="alis">Status pesanan</span><h1>Cek antrean</h1><p>Masukkan nomor antrean untuk melihat status pesananmu hari ini.</p></div>
-  </section>
+{% if baru and nomor %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  if (window.tampilkanNotif) {
+    window.tampilkanNotif("Pesanan berhasil dibuat! Nomor antrean kamu: #{{ nomor }}", "ok");
+  }
+});
+</script>
 {% endif %}
 
-<form class="form-cari panel-form" method="get" action="{{ url_for('status') }}">
-  <label for="nomor">Nomor antrean</label>
-  <input id="nomor" name="nomor" inputmode="numeric" pattern="[0-9]+" value="{{ nomor }}" required>
-  <button class="tombol">Cek status</button>
-</form>
-
-{% if pesanan %}
-<section class="karcis">
-  <div class="nomor-besar">{{ pesanan.nomor_antrean }}</div>
-  <div class="isi-karcis">
-    <h2>{{ pesanan.nama_pemesan }}</h2>
-    <ol class="langkah">
-      {% for s in langkah %}
-        <li class="{% if s == pesanan.status %}sekarang{% endif %}">{{ s }}</li>
-      {% endfor %}
-    </ol>
-    <ul class="rincian">
-      {% for d in detail %}<li>{{ d.nama }} x{{ d.jumlah }}<span class="sub">{{ d.ekstra }}</span></li>{% endfor %}
-    </ul>
-    <p class="total">Total {{ pesanan.total|rupiah }}</p>
-    {% if pesanan.status == 'selesai' %}
-      <p class="catatan">Segera ambil pesanan dan lakukan pembayaran di warung.</p>
-    {% endif %}
+<section class="halaman-judul">
+  <div>
+    <span class="alis">Status pesanan</span>
+    <h1>Urutan antrean hari ini</h1>
+    <p>Pantau nomor antrean dan status pesanan secara langsung.</p>
   </div>
+  <a class="tombol sekunder" href="{{ url_for('menu') }}">Pesan lagi</a>
 </section>
+
+{% if not antrean_aktif and not antrean_selesai %}
+  <section class="kosong">
+    <h2>Belum ada antrean hari ini</h2>
+    <p>Pesanan yang masuk akan langsung tampil di sini.</p>
+    <a class="tombol" href="{{ url_for('menu') }}">Lihat menu</a>
+  </section>
+{% else %}
+  <section class="bagian-antrean">
+    <h2>Diproses &amp; menunggu</h2>
+    {% if not antrean_aktif %}
+      <p class="catatan">Tidak ada antrean yang sedang diproses atau menunggu.</p>
+    {% else %}
+      <div class="daftar-antrean">
+        {% for a in antrean_aktif %}
+        <div class="kartu-antrean {{ a.status }} {% if nomor and a.nomor_antrean|string == nomor %}milikku{% endif %}">
+          <span class="no-antrean">#{{ a.nomor_antrean }}</span>
+          <span class="status-antrean">{{ a.status }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </section>
+
+  {% if antrean_selesai %}
+  <section class="bagian-antrean">
+    <h2>Selesai (5 terakhir)</h2>
+    <div class="daftar-antrean">
+      {% for a in antrean_selesai %}
+      <div class="kartu-antrean {{ a.status }} {% if nomor and a.nomor_antrean|string == nomor %}milikku{% endif %}">
+        <span class="no-antrean">#{{ a.nomor_antrean }}</span>
+        <span class="status-antrean">{{ a.status }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
 {% endif %}
 {% endblock %}
