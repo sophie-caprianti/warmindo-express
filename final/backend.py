@@ -9,7 +9,7 @@ from flask import (  # pyright: ignore[reportMissingImports]
 
 FOLDER = os.path.dirname(os.path.abspath(__file__))
 DB_FILE = os.path.join(FOLDER, "warmindo_express.db")
-PASSWORD_PENJUAL = os.environ.get("PASSWORD_PENJUAL", "warmindo.pacil")
+PASSWORD_PENJUAL = os.environ.get("PASSWORD_PENJUAL", "warmindo.pacil") # hanya untuk contoh
 
 def database_baru():
     # CREATE TABLE IF NOT EXISTS tidak mengubah tabel yang sudah ada,
@@ -75,7 +75,7 @@ HALAMAN_PENJUAL = {"login_penjual", "keluar_penjual", "dasbor_penjual", "ubah_st
                    "ubah_stok_menu", "hapus_menu"}
 
 app = Flask(__name__)
-app.secret_key = os.environ.get("SECRET_KEY", "ganti-dengan-teks-rahasia-kamu")
+app.secret_key = os.environ.get("SECRET_KEY") or os.urandom(24)
 
 
 # ---------- Database ----------
