@@ -3,9 +3,12 @@
 {% block isi %}
 <div class="baris-judul">
   <div>
-    <span class="alis">Area penjual</span>
     <h1>Pesanan masuk hari ini</h1>
     <p>Perbarui status agar pembeli tahu perkembangan antreannya.</p>
+  </div>
+  <div class="aksi">
+    <a class="tombol sekunder" href="{{ url_for('kelola_menu') }}">Kelola menu</a>
+    <a class="tombol sekunder" href="{{ url_for('laporan_penjual') }}">Laporan penjualan</a>
   </div>
 </div>
 
@@ -24,7 +27,13 @@
       <span class="label">{{ x.p.status }}</span>
     </header>
     <ul class="rincian">
-      {% for d in x.detail %}<li>{{ d.nama }} x{{ d.jumlah }}<span class="sub">{{ d.ekstra }}</span></li>{% endfor %}
+      {% for d in x.detail %}
+      <li>
+        {{ d.nama }} x{{ d.jumlah }}
+        <span class="sub">{{ d.ekstra }}</span>
+        {% if d.catatan %}<span class="sub catatan-item">Catatan: {{ d.catatan }}</span>{% endif %}
+      </li>
+      {% endfor %}
     </ul>
     <p class="total">Total {{ x.p.total|rupiah }}</p>
     <form method="post" action="{{ url_for('ubah_status', nomor=x.p.nomor_antrean) }}">
