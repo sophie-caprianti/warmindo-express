@@ -1,5 +1,7 @@
 # proyek-akhir-ddp1e-kel07
 Kelompok 7 - Asdos kode ZAYN
+-Rifqa Nailul Izzah (2606888446)
+
 # Warmindo Express
 
 Aplikasi web pemesanan makanan dan manajemen antrean digital untuk warung makan
