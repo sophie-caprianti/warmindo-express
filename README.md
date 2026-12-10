@@ -1,6 +1,8 @@
 # proyek-akhir-ddp1e-kel07
-Kelompok 7 - Asdos kode ZAYN
--Rifqa Nailul Izzah (2606888446)
+Kelompok 7 - Kode Asdos ZAYN
+- Andinie Sophie Caprianti (2606806295)
+- Rifqa Nailul Izzah (2606888446)
+- Prima Juwita Hidarahayu (2606888300)
 
 # Warmindo Express
 
