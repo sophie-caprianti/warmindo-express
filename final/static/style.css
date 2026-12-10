@@ -28,7 +28,7 @@ body {
   font: 400 1.0625rem/1.55 var(--font-isi);
 }
 
-h1, h2 { font-family: var(--font-judul); font-weight: 600; line-height: 1.15; margin: 0 0 16px; color: var(--marun); }
+h1, h2 { font-family: var(--font-judul); font-weight: 600; line-height: 1.15; margin: 0 0 16px; color: var(--maroon); }
 h1 { font-size: clamp(1.75rem, 4vw, 2.5rem); letter-spacing: -.01em; }
 h2 { font-size: 1.25rem; }
 
@@ -42,7 +42,7 @@ a { color: var(--bata); }
   padding: 12px max(24px, calc((100% - 72rem) / 2));
   display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: center; justify-content: space-between;
 }
-.merek { font: 600 1.5rem var(--font-judul); color: var(--marun); text-decoration: none; letter-spacing: -.01em; }
+.merek { font: 600 1.5rem var(--font-judul); color: var(--maroon); text-decoration: none; letter-spacing: -.01em; }
 .atas nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
 .atas nav a {
   color: var(--tinta); font-weight: 500; text-decoration: none;
@@ -51,7 +51,7 @@ a { color: var(--bata); }
 }
 .atas nav a:hover { background: rgba(77, 18, 17, .06); }
 .atas nav a.aktif { background: var(--krem); color: var(--maroon); font-weight: 600; }
-.atas nav a.nav-penjual { color: var(--marun); font-weight: 600; }
+.atas nav a.nav-penjual { color: var(--maroon); font-weight: 600; }
 .nav-form { margin: 0; }
 .nav-keluar { border: 0; background: transparent; padding: 8px 16px; color: var(--bata); cursor: pointer; font: 500 1rem var(--font-isi); }
 .nav-keluar:hover { text-decoration: underline; }
