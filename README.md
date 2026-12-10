@@ -46,7 +46,7 @@ harian otomatis dalam format `.txt`.
 - Micro-framework web untuk routing HTTP (`@app.route`, `@app.post`), 
 - manajemen sesi berbasis cookie, 
 - notifikasi *flash message*, dan
-- rendering HTML dinamis melalui **Jinja2**. 
+- rendering HTML dinamis melalui **Jinja2**.
 | **Jinja2 Template Inheritance & Custom Filter** 
 - Struktur layout terpusat di [`templates/base.html`](templates/base.html), 
 - Custom filter `rupiah` (format `Rp8.000`) dan `foto` (pemeriksaan ketersediaan gambar menu).
